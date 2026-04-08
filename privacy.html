@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy information for Travel Document Wallet by LOOWZ STUDIO. How your travel documents and data are handled on your device.">
+    <title>Privacy · Travel Document Wallet</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+            background: #f4f1eb;
+            color: #2a3140;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-optical-sizing: auto;
+        }
+
+        .layout {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 36px 20px 72px;
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .layout {
+                grid-template-columns: 1fr;
+                padding-top: 24px;
+            }
+
+            .side {
+                position: static !important;
+                border-right: none !important;
+                padding-right: 0 !important;
+                border-bottom: 1px solid #d8d2c6;
+                padding-bottom: 24px;
+            }
+        }
+
+        .side {
+            position: sticky;
+            top: 28px;
+            padding-right: 12px;
+            border-right: 1px solid #d8d2c6;
+        }
+
+        .side-brand {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #1e2633;
+            line-height: 1.25;
+            margin-bottom: 6px;
+        }
+
+        .side-meta {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #8a7e68;
+            margin-bottom: 28px;
+        }
+
+        .side nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .side nav a {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #4a5568;
+            text-decoration: none;
+            padding: 8px 0;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .side nav a:hover {
+            color: #1e2633;
+            border-bottom-color: #c9a227;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 22px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #6b5c3d;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: #1e2633;
+        }
+
+        main {
+            min-width: 0;
+        }
+
+        .doc-header {
+            border: 1px solid #d8d2c6;
+            background: #fffef9;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+        }
+
+        .doc-header h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(1.85rem, 4vw, 2.35rem);
+            font-weight: 600;
+            color: #1e2633;
+            margin-bottom: 12px;
+        }
+
+        .stamp-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 28px;
+            font-size: 0.8rem;
+            color: #5c6575;
+        }
+
+        .stamp-row dt {
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-size: 0.68rem;
+            color: #8a7e68;
+            margin-bottom: 2px;
+        }
+
+        .stamp-row dd {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        article {
+            border: 1px solid #d8d2c6;
+            background: #fffef9;
+            padding: 32px 36px;
+            margin-bottom: 20px;
+        }
+
+        article h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #1e2633;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c9a227;
+            display: inline-block;
+            min-width: 100%;
+        }
+
+        article p,
+        article li {
+            font-size: 0.95rem;
+            line-height: 1.82;
+            color: #3d4656;
+        }
+
+        article p {
+            margin-bottom: 14px;
+        }
+
+        article p:last-child {
+            margin-bottom: 0;
+        }
+
+        article ul {
+            margin: 12px 0 0 1.1em;
+        }
+
+        article li {
+            margin: 8px 0;
+        }
+
+        article a {
+            color: #5c4a24;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        article a:hover {
+            color: #1e2633;
+        }
+
+        .highlight-panel {
+            margin-top: 16px;
+            padding: 18px 20px;
+            background: #f0ebe2;
+            border-left: 4px solid #c9a227;
+            font-size: 0.92rem;
+            line-height: 1.75;
+            color: #3d4656;
+        }
+
+        .numbered {
+            counter-reset: item;
+            list-style: none;
+            margin-left: 0 !important;
+            padding: 0;
+        }
+
+        .numbered li {
+            counter-increment: item;
+            position: relative;
+            padding-left: 2.2em;
+            margin: 14px 0;
+        }
+
+        .numbered li::before {
+            content: counter(item, decimal-leading-zero);
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #c9a227;
+        }
+
+        .fine-print {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #d8d2c6;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: #6b7280;
+        }
+
+        footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding-top: 28px;
+            margin-top: 12px;
+            font-size: 0.82rem;
+            color: #8a7e68;
+        }
+
+        footer a {
+            color: #5c4a24;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="side">
+            <div class="side-brand">Travel Document Wallet</div>
+            <div class="side-meta">Privacy statement</div>
+            <nav aria-label="On this page">
+                <a href="#summary">Summary</a>
+                <a href="#controller">Controller</a>
+                <a href="#collection">Data collection</a>
+                <a href="#storage">Your documents</a>
+                <a href="#third">Apple &amp; third parties</a>
+                <a href="#rights">Your choices</a>
+                <a href="#changes">Changes</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a class="back" href="index.html">← App overview</a>
+        </aside>
+
+        <main>
+            <header class="doc-header">
+                <h1>Privacy statement</h1>
+                <dl class="stamp-row">
+                    <div>
+                        <dt>Application</dt>
+                        <dd>Travel Document Wallet</dd>
+                    </div>
+                    <div>
+                        <dt>Last updated</dt>
+                        <dd>April 8, 2026</dd>
+                    </div>
+                    <div>
+                        <dt>Developer</dt>
+                        <dd>Said Lamaarague · LOOWZ STUDIO</dd>
+                    </div>
+                </dl>
+            </header>
+
+            <article id="summary">
+                <h2>Summary</h2>
+                <p>This page describes how privacy works for <strong>Travel Document Wallet</strong> in plain language. Apple’s App Store listing states that the developer does not collect data from this app. Your travel files stay under your control on your device unless you choose to share them through system features (for example, export or share sheets).</p>
+                <div class="highlight-panel">
+                    The authoritative developer policy may also be published at <a href="https://loowz.com/privacy/" target="_blank" rel="noopener noreferrer">loowz.com/privacy</a>. If anything here conflicts with that page or with Apple’s disclosure, prefer the newer developer or App Store text.
+                </div>
+            </article>
+
+            <article id="controller">
+                <h2>Who is responsible</h2>
+                <p>The mobile app is offered by the developer identified on the App Store (Said Lamaarague, operating as LOOWZ STUDIO). This site is a companion overview; it does not itself run the app or receive your document uploads.</p>
+            </article>
+
+            <article id="collection">
+                <h2>Collection &amp; analytics</h2>
+                <p>According to the App Store privacy label for Travel Document Wallet, <strong>the developer does not collect data from this app</strong>. The app is not described here as sending your passport copies, tickets, or itineraries to the developer’s servers for account login or cloud sync.</p>
+                <p>Apple may still process limited technical or billing information when you use the App Store, updates, or device services—that processing is governed by Apple’s policies, not by this page.</p>
+            </article>
+
+            <article id="storage">
+                <h2>Your documents on-device</h2>
+                <p>Travel Document Wallet is built to hold sensitive travel materials. Anything you import (PDFs, images, scans, notes) should remain stored locally on your iPhone or iPad in normal use, subject to how the app is implemented and to your own backups (for example, iCloud device backup if enabled).</p>
+                <p>You can reduce risk by:</p>
+                <ul class="numbered">
+                    <li>Keeping your device passcode or biometrics enabled.</li>
+                    <li>Reviewing what is included in cloud backups in iOS Settings.</li>
+                    <li>Removing the app if you no longer need stored copies (subject to iOS data retention behavior).</li>
+                </ul>
+            </article>
+
+            <article id="third">
+                <h2>Apple &amp; third parties</h2>
+                <p>Distribution and updates go through Apple. For Apple’s practices, see <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple’s Privacy Policy</a>. The app may use standard iOS APIs for picking files, previewing PDFs, or sharing—each of those flows is controlled by the operating system and your choices.</p>
+            </article>
+
+            <article id="rights">
+                <h2>Your choices &amp; regional rights</h2>
+                <p>Because the developer indicates that it does not collect app data, there may be no account or server-side profile to access or delete through the developer. You still have device-level control: delete items inside the app, revoke permissions in Settings, or remove the app.</p>
+                <p>If you are in the EEA, UK, California, or other regions with privacy laws, statutory rights may apply to any processing that does occur (for example, by Apple or by email if you contact support). Use the contact route on the App Store or the developer site for formal requests.</p>
+            </article>
+
+            <article id="changes">
+                <h2>Changes to this page</h2>
+                <p>This HTML page can be updated to reflect new features or Store disclosures. The “Last updated” date at the top will change when material edits are made. Continued use of the app after an update means you accept the revised description on this site only insofar as it applies to this site—not as a replacement for in-app terms if those are added later.</p>
+            </article>
+
+            <article id="contact">
+                <h2>Contact</h2>
+                <p>For privacy questions specific to the product, use the support or contact options listed on the App Store page for Travel Document Wallet, or refer to <a href="https://loowz.com/privacy/" target="_blank" rel="noopener noreferrer">the developer’s privacy policy</a>.</p>
+            </article>
+
+            <p class="fine-print">This document is provided for convenience on this marketing site and does not create a contract by itself. App features and data practices are defined by the shipped application and the developer’s official policies.</p>
+        </main>
+
+        <footer>
+            <p>&copy; LOOWZ STUDIO · <a href="index.html">App overview</a> · <a href="https://loowz.com/privacy/" target="_blank" rel="noopener noreferrer">loowz.com/privacy</a></p>
+        </footer>
+    </div>
+</body>
+
+</html>
